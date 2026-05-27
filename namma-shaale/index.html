@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma-Shaale Inventory</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">
+      <div class="splash-icon">🏫</div>
+      <h1>Namma-Shaale</h1>
+      <p>Digital Asset Auditor</p>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app hidden">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn">🔔</button>
+      </div>
+    </header>
+
+    <!-- Sidebar Drawer -->
+    <div class="overlay hidden" id="overlay"></div>
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🏫</div>
+        <div>
+          <div class="sidebar-name">Namma-Shaale</div>
+          <div class="sidebar-role">Teacher Dashboard</div>
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </li>
+        <li class="nav-item" data-page="asset-register">
+          <span class="nav-icon">📦</span> Asset Register
+        </li>
+        <li class="nav-item" data-page="health-check">
+          <span class="nav-icon">💊</span> Health Check
+        </li>
+        <li class="nav-item" data-page="issue-log">
+          <span class="nav-icon">📋</span> Issue Log
+        </li>
+        <li class="nav-item" data-page="repair-requests">
+          <span class="nav-icon">🔧</span> Repair Requests
+        </li>
+        <li class="nav-item" data-page="summary-report">
+          <span class="nav-icon">📄</span> Summary Report
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="content" id="content">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard">
+        <div class="school-banner">
+          <div class="school-info">
+            <span class="school-tag">Govt. High School</span>
+            <h2>Kannada Medium School</h2>
+            <p>Bengaluru Urban • UDISE: 29200100301</p>
+          </div>
+          <div class="school-emoji">🏫</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">Total Assets</div>
+            <div class="stat-icon">📦</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-num" id="statWorking">0</div>
+            <div class="stat-label">Working</div>
+            <div class="stat-icon">✅</div>
+          </div>
+          <div class="stat-card yellow">
+            <div class="stat-num" id="statRepair">0</div>
+            <div class="stat-label">Needs Repair</div>
+            <div class="stat-icon">⚠️</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-num" id="statBroken">0</div>
+            <div class="stat-label">Broken</div>
+            <div class="stat-icon">❌</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Recent Activity</h3>
+          <button class="link-btn" data-page="asset-register">See All</button>
+        </div>
+        <div id="recentActivity" class="activity-list"></div>
+
+        <div class="section-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" data-page="asset-register" data-action="add">
+            <span>➕</span> Add Asset
+          </button>
+          <button class="qa-btn" data-page="health-check">
+            <span>💊</span> Health Check
+          </button>
+          <button class="qa-btn" data-page="issue-log" data-action="add">
+            <span>📋</span> Log Issue
+          </button>
+          <button class="qa-btn" data-page="summary-report">
+            <span>📄</span> Report
+          </button>
+        </div>
+      </section>
+
+      <!-- ASSET REGISTER PAGE -->
+      <section class="page" id="page-asset-register">
+        <div class="page-actions">
+          <input class="search-input" type="text" id="assetSearch" placeholder="🔍 Search assets..." />
+          <select class="filter-select" id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Lab Equipment">Lab Equipment</option>
+            <option value="Sports Kit">Sports Kit</option>
+            <option value="Technology">Technology</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Library">Library</option>
+          </select>
+        </div>
+        <button class="fab" id="addAssetBtn">＋ Add Asset</button>
+        <div id="assetList" class="asset-list"></div>
+
+        <!-- Add Asset Modal -->
+        <div class="modal hidden" id="addAssetModal">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3 id="assetModalTitle">Add New Asset</h3>
+              <button class="close-btn" id="closeAssetModal">✕</button>
+            </div>
+            <div class="form-group">
+              <label>Item Name *</label>
+              <input type="text" id="assetName" placeholder="e.g., Microscope" />
+            </div>
+            <div class="form-group">
+              <label>Serial Number</label>
+              <input type="text" id="assetSerial" placeholder="e.g., MIC-2024-001" />
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="assetCategory">
+                <option value="Lab Equipment">Lab Equipment</option>
+                <option value="Sports Kit">Sports Kit</option>
+                <option value="Technology">Technology</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Library">Library</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Condition</label>
+              <div class="condition-pills">
+                <button class="pill active" data-condition="Working">✅ Working</button>
+                <button class="pill" data-condition="Needs Repair">⚠️ Needs Repair</button>
+                <button class="pill" data-condition="Broken">❌ Broken</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📷 Photo (optional)</label>
+              <div class="photo-upload" id="photoUpload">
+                <span>Tap to capture photo</span>
+                <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none"/>
+              </div>
+              <img id="photoPreview" class="photo-preview hidden" alt="Preview"/>
+            </div>
+            <div class="form-group">
+              <label>Notes</label>
+              <textarea id="assetNotes" placeholder="Any additional notes..."></textarea>
+            </div>
+            <button class="primary-btn" id="saveAssetBtn">Save Asset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HEALTH CHECK PAGE -->
+      <section class="page" id="page-health-check">
+        <div class="health-intro">
+          <div class="health-icon">💊</div>
+          <h3>Monthly Health Check</h3>
+          <p>Update condition of all assets. Goal: 10 items in under 2 minutes.</p>
+        </div>
+        <div class="timer-bar">
+          <span id="checkedCount">0</span> / <span id="totalCheckable">0</span> items updated
+          <div class="progress-bar"><div class="progress-fill" id="healthProgress"></div></div>
+        </div>
+        <div id="healthList" class="health-list"></div>
+        <button class="primary-btn full-width" id="completeHealthBtn">✅ Complete Health Check</button>
+      </section>
+
+      <!-- ISSUE LOG PAGE -->
+      <section class="page" id="page-issue-log">
+        <button class="fab" id="addIssueBtn">＋ Log Issue</button>
+        <div id="issueList" class="issue-list"></div>
+
+        <!-- Issue Modal -->
+        <div class="modal hidden" id="addIssueModal">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Log New Issue</h3>
+              <button class="close-btn" id="closeIssueModal">✕</button>
+            </div>
+            <div class="form-group">
+              <label>Asset</label>
+              <select id="issueAsset"></select>
+            </div>
+            <div class="form-group">
+              <label>Description *</label>
+              <input type="text" id="issueDesc" placeholder='e.g., "Football lost during match"' />
+            </div>
+            <div class="form-group">
+              <label>Reason</label>
+              <input type="text" id="issueReason" placeholder="e.g., Misplaced during event" />
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="issueDate" />
+            </div>
+            <button class="primary-btn" id="saveIssueBtn">Log Issue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPAIR REQUESTS PAGE -->
+      <section class="page" id="page-repair-requests">
+        <div class="repair-header">
+          <h3>Repair Requests for SDMC</h3>
+          <p>Items that need School Development & Monitoring Committee attention</p>
+        </div>
+        <div id="repairList" class="repair-list"></div>
+        <button class="primary-btn full-width" id="shareRepairBtn">📤 Share with SDMC</button>
+      </section>
+
+      <!-- SUMMARY REPORT PAGE -->
+      <section class="page" id="page-summary-report">
+        <div class="report-card" id="reportCard">
+          <div class="report-header-block">
+            <div class="report-logo">🏫</div>
+            <div>
+              <h3>Namma-Shaale Inventory</h3>
+              <p>Asset Summary Report</p>
+              <small id="reportDate"></small>
+            </div>
+          </div>
+          <div class="report-stats-row">
+            <div class="rs-item"><span id="rTotal">0</span><label>Total</label></div>
+            <div class="rs-item green"><span id="rWorking">0</span><label>Working</label></div>
+            <div class="rs-item yellow"><span id="rRepair">0</span><label>Repair</label></div>
+            <div class="rs-item red"><span id="rBroken">0</span><label>Broken</label></div>
+          </div>
+          <div class="report-chart" id="reportChart"></div>
+          <div id="reportCategoryBreakdown"></div>
+        </div>
+        <button class="primary-btn full-width" id="shareReportBtn">📤 Share Report</button>
+        <button class="secondary-btn full-width" id="printReportBtn">🖨️ Print Report</button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bn-btn active" data-page="dashboard">
+        <span>📊</span><small>Home</small>
+      </button>
+      <button class="bn-btn" data-page="asset-register">
+        <span>📦</span><small>Assets</small>
+      </button>
+      <button class="bn-btn" data-page="health-check">
+        <span>💊</span><small>Health</small>
+      </button>
+      <button class="bn-btn" data-page="issue-log">
+        <span>📋</span><small>Issues</small>
+      </button>
+      <button class="bn-btn" data-page="summary-report">
+        <span>📄</span><small>Report</small>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
